@@ -14,7 +14,7 @@ gh api repos/MortgageAutomationTechnologies/claude-plugins/contents/dev/context/
 # Same command with branching-strategy.md (branches, labels, tags, hotfixes) and commit-standards.md (commit messages)
 ```
 
-PRs here target `develop`.
+PRs here target `develop`. A manual `release/X.Y.Z` branch also gets a PR to `main` ([docs/sdk_generation.md](docs/sdk_generation.md), step 9).
 
 ## Layout
 
@@ -39,13 +39,7 @@ There are no tests or linter. `yarn build` compiles to `dist/`, bundles the Comm
 
 ## Regenerate the client
 
-Follow [README.md](README.md#generate-sdk-from-swagger): generate from the spec, run the fix-up script **with the same spec**, then build.
-
-```bash
-node scripts/apply-json-patch-content-type.js <spec URL or file>
-```
-
-The script:
+Follow [README.md](README.md#generate-sdk-from-swagger): generate from the spec, run the fix-up script **with the same spec**, then build. The script:
 
 - sets the content type of every `PATCH` method from the spec;
 - lets a JSON Patch `Operation` carry any value;
