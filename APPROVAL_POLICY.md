@@ -5,9 +5,10 @@ approved. Approve by default: no pull request needs a human reviewer unless its 
 contains one of the problems listed under "Hold" below.
 
 This repository holds the TypeScript SDK for the POS API. `src/index.ts` is generated from
-the API's swagger, so its content was already reviewed in the API repository. The rest is
-the small amount of tooling that generates, builds and packages the SDK. The repository is
-public, and the package is published to npm.
+the API's swagger, so the API surface it describes was already reviewed in the API
+repository. `scripts/` then applies a few local fixes to the generated file, such as PATCH
+content types and React Native file uploads. The rest is the small amount of tooling that
+builds and packages the SDK. The repository is public, and the package is published to npm.
 
 ## How to decide
 
