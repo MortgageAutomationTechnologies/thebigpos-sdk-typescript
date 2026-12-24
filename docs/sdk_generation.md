@@ -19,11 +19,12 @@ npm i -g swagger-typescript-api
 
 ## Step 1: Create a release branch
 
-Create a new branch for the version you're releasing:
+`main` is the only long-lived branch. Create a new branch from it for the
+version you're releasing:
 
 ```bash
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 git checkout -b release/X.Y.Z
 ```
 
@@ -73,13 +74,13 @@ npm run build
 
 Ensure there are no TypeScript compilation errors.
 
-## Step 6: Merge develop (if needed)
+## Step 6: Merge main (if needed)
 
-If there are changes in develop that need to be included:
+If there are changes in main that need to be included:
 
 ```bash
-git fetch origin develop
-git merge origin/develop
+git fetch origin main
+git merge origin/main
 ```
 
 If there are conflicts in `src/index.ts` or `dist/*`, regenerate the SDK (Step 2), apply fixes (Step 3), and rebuild (Step 5) to resolve them.
@@ -145,5 +146,5 @@ yarn add @matech/thebigpos-sdk@X.Y.Z
 ## Step 9: Clean up
 
 1. **Revoke the NPM token** after publishing for security
-2. **Create a Pull Request** from `release/X.Y.Z` to `develop` and `main`
+2. **Create a Pull Request** from `release/X.Y.Z` to `main`
 3. **Create a GitHub Release** with release notes
